@@ -22,8 +22,8 @@ use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
 use OCP\FullTextSearch\IFullTextSearchManager;
 use OCP\FullTextSearch\Model\IIndexOptions;
-use OCP\IUserManager;
 use OCP\IURLGenerator;
+use OCP\IUserManager;
 use OCP\Server;
 use OCP\SystemTag\ISystemTagManager;
 use OCP\SystemTag\ISystemTagObjectMapper;
@@ -46,21 +46,21 @@ class FilesServiceGroupFoldersTest extends GroupFoldersTestCase {
 			});
 
 		$this->service = new FilesService(
-			$this->rootFolder,
-			$appConfig,
-			Server::get(IUserManager::class),
-			$this->createMock(IURLGenerator::class),
-			$this->createMock(ICommentsManager::class),
-			$this->createMock(ISystemTagObjectMapper::class),
-			$this->createMock(ISystemTagManager::class),
-			$this->createMock(ConfigService::class),
-			Server::get(LocalFilesService::class),
-			$this->createMock(ExternalFilesService::class),
-			$this->createGroupFoldersService(),
-			$this->createMock(ExtensionService::class),
-			$this->createMock(TikaOcrService::class),
-			$this->createMock(IFullTextSearchManager::class),
-			$this->createMock(LoggerInterface::class),
+			rootFolder: $this->rootFolder,
+			appConfig: $appConfig,
+			userManager: Server::get(IUserManager::class),
+			urlGenerator: $this->createMock(IURLGenerator::class),
+			commentsManager: $this->createMock(ICommentsManager::class),
+			systemTagObjectMapper: $this->createMock(ISystemTagObjectMapper::class),
+			systemTagManager: $this->createMock(ISystemTagManager::class),
+			configService: $this->createMock(ConfigService::class),
+			localFilesService: Server::get(LocalFilesService::class),
+			externalFilesService: $this->createMock(ExternalFilesService::class),
+			groupFoldersService: $this->createGroupFoldersService(),
+			extensionService: $this->createMock(ExtensionService::class),
+			tikaOcrService: $this->createMock(TikaOcrService::class),
+			fullTextSearchManager: $this->createMock(IFullTextSearchManager::class),
+			logger: $this->createMock(LoggerInterface::class),
 		);
 	}
 
