@@ -81,6 +81,7 @@ class FilesService {
 		private readonly ExternalFilesService $externalFilesService,
 		private readonly GroupFoldersService $groupFoldersService,
 		private readonly ExtensionService $extensionService,
+		private readonly TikaOcrService $tikaOcrService,
 		private readonly IFullTextSearchManager $fullTextSearchManager,
 		private readonly LoggerInterface $logger,
 		private readonly IUserMountCache $userMountCache,
@@ -338,8 +339,6 @@ class FilesService {
 			$ownerId = $file->getOwner()
 				->getUID();
 		}
-
-		$ownerId = '';
 
 		$document = new FilesDocument(FilesProvider::FILES_PROVIDER_ID, (string)$file->getId());
 		$document->setAccess(new DocumentAccess($ownerId));
@@ -707,6 +706,7 @@ class FilesService {
 				$this->extractContentFromFileZip($document, $file);
 
 				$this->extensionService->fileIndexing($document, $file);
+				$this->tikaOcrService->indexFile($document, $file);
 			}
 		} catch (Throwable $t) {
 			$this->manageContentErrorException($document, $t);

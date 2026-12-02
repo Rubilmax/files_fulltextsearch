@@ -15,6 +15,7 @@ use OCA\Files_FullTextSearch\Service\ExternalFilesService;
 use OCA\Files_FullTextSearch\Service\FilesService;
 use OCA\Files_FullTextSearch\Service\GroupFoldersService;
 use OCA\Files_FullTextSearch\Service\LocalFilesService;
+use OCA\Files_FullTextSearch\Service\TikaOcrService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
 use OCP\Files\Cache\IFileAccess;
@@ -72,6 +73,7 @@ class FilesServiceUserWithAccessTest extends TestCase {
 			$this->createMock(ExternalFilesService::class),
 			$this->createMock(GroupFoldersService::class),
 			$this->createMock(ExtensionService::class),
+			$this->createMock(TikaOcrService::class),
 			$this->createMock(IFullTextSearchManager::class),
 			$this->createMock(LoggerInterface::class),
 			$userMountCache,

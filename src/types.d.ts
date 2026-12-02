@@ -10,6 +10,8 @@ export interface IAdminSettingsConfig {
 	files_size: number
 	files_office: boolean
 	files_pdf: boolean
+	tika_ocr_enabled: boolean
+	tika_ocr_pdf: boolean
 	files_open_result_directly: boolean
 }
 
