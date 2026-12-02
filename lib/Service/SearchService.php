@@ -42,6 +42,7 @@ class SearchService {
 		$this->searchQueryFiltersExtension($request);
 		$this->searchQueryFiltersSource($request);
 		$request->addPart('comments');
+		$request->addPart('ocr');
 		$this->extensionService->searchRequest($request);
 	}
 
