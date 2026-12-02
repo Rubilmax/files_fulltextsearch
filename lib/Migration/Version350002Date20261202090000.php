@@ -38,8 +38,8 @@ class Version350002Date20261202090000 extends SimpleMigrationStep {
 			$previousState = $this->appManager->getAutoDisabledApps()[self::LEGACY_APP] ?? $legacyAppState;
 		}
 
-		// Background indexing only loaded the legacy app when it was enabled globally.
-		$this->copyFlag(ConfigLexicon::TIKA_OCR_ENABLED, $previousState === 'yes' && $this->legacyFlag('tesseract_enabled', '1'));
+		// Group-restricted apps also registered their indexing listeners in background jobs.
+		$this->copyFlag(ConfigLexicon::TIKA_OCR_ENABLED, $previousState !== 'no' && $this->legacyFlag('tesseract_enabled', '1'));
 		$this->copyFlag(ConfigLexicon::TIKA_OCR_PDF, $this->legacyFlag('tesseract_pdf', '0'));
 
 		if ($legacyAppState !== 'no') {
