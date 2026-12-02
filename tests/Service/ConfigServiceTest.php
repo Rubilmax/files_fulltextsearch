@@ -31,10 +31,11 @@ class ConfigServiceTest extends TestCase {
 	public function testSetConfigLogsWrittenKeys(): void {
 		$this->auditLogger->expects($this->once())
 			->method('log')
-			->with(Operation::SettingsUpdated, 'Files full text search settings were changed: %s', ['keys' => 'files_pdf, files_size']);
+			->with(Operation::SettingsUpdated, 'Files full text search settings were changed: %s', ['keys' => 'files_pdf, tika_ocr_enabled, files_size']);
 
 		$this->service->setConfig([
 			ConfigLexicon::FILES_PDF => true,
+			ConfigLexicon::TIKA_OCR_ENABLED => true,
 			'unknown_key' => 'x',
 			ConfigLexicon::FILES_SIZE => 20,
 		]);

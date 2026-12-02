@@ -1,6 +1,6 @@
 {
   "name": "files_fulltextsearch",
-  "version": "36.0.0-dev.0",
+  "version": "35.0.2",
   "private": true,
   "description": "Full text search framework for Nextcloud - Files",
   "homepage": "https://github.com/nextcloud/files_fulltextsearch#readme",
@@ -22,6 +22,11 @@
     "stylelint": "stylelint src/**/*.scss src/**/*.vue",
     "stylelint:fix": "stylelint src/**/*.scss src/**/*.vue --fix",
     "watch": "vite --mode development build --watch"
+  },
+  "overrides": {
+    "webdav": {
+      "minimatch": "11.0.1"
+    }
   },
   "dependencies": {
     "@nextcloud/axios": "^2.5.1",

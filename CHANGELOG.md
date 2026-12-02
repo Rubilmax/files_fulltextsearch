@@ -4,6 +4,20 @@
 -->
 # Changelog
 
+### 35.0.0
+
+- merge upstream Nextcloud 35 support and bundle the rebuilt settings assets
+
+
+### 34.0.2
+
+- Translate all displayed admin settings strings
+
+
+### 34.0.1
+
+- Fix admin settings autosave on Nextcloud 34
+
 
 ### 27.0.0
 
@@ -230,4 +244,3 @@ First stable release
 ### BETA v0.3.0
 
 - First Beta
-
