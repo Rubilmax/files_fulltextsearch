@@ -47,6 +47,18 @@
 				@update:modelValue="saveSettings({ files_pdf: $event })" />
 
 			<NcFormBoxSwitch
+				:modelValue="config.tika_ocr_enabled"
+				:label="t('files_fulltextsearch', 'Enable OCR')"
+				:description="t('files_fulltextsearch', 'Index text from images using Apache Tika.')"
+				@update:modelValue="saveSettings({ tika_ocr_enabled: $event })" />
+
+			<NcFormBoxSwitch
+				:modelValue="config.tika_ocr_pdf"
+				:label="t('files_fulltextsearch', 'PDF OCR')"
+				:description="t('files_fulltextsearch', 'Also run OCR on images inside PDFs when OCR is enabled.')"
+				@update:modelValue="saveSettings({ tika_ocr_pdf: $event })" />
+
+			<NcFormBoxSwitch
 				:modelValue="config.files_office"
 				:label="t('files_fulltextsearch', 'Extract Office')"
 				:description="t('files_fulltextsearch', 'Index the content of office files.')"
@@ -139,6 +151,8 @@ async function saveSettings(patch: Partial<IAdminSettingsConfig>): Promise<void>
 				files_size: config.value.files_size,
 				files_office: config.value.files_office ? 1 : 0,
 				files_pdf: config.value.files_pdf ? 1 : 0,
+				tika_ocr_enabled: config.value.tika_ocr_enabled ? 1 : 0,
+				tika_ocr_pdf: config.value.tika_ocr_pdf ? 1 : 0,
 				files_open_result_directly: config.value.files_open_result_directly ? 1 : 0,
 			},
 		})
