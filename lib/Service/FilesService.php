@@ -77,6 +77,7 @@ class FilesService {
 		private readonly ExternalFilesService $externalFilesService,
 		private readonly GroupFoldersService $groupFoldersService,
 		private readonly ExtensionService $extensionService,
+		private readonly TikaOcrService $tikaOcrService,
 		private readonly IFullTextSearchManager $fullTextSearchManager,
 		private readonly LoggerInterface $logger,
 	) {
@@ -619,6 +620,7 @@ class FilesService {
 				$this->extractContentFromFileZip($document, $file);
 
 				$this->extensionService->fileIndexing($document, $file);
+				$this->tikaOcrService->indexFile($document, $file);
 			}
 		} catch (Throwable $t) {
 			$this->manageContentErrorException($document, $t);

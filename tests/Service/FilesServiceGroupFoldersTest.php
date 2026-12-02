@@ -16,6 +16,7 @@ use OCA\Files_FullTextSearch\Service\ExtensionService;
 use OCA\Files_FullTextSearch\Service\ExternalFilesService;
 use OCA\Files_FullTextSearch\Service\FilesService;
 use OCA\Files_FullTextSearch\Service\LocalFilesService;
+use OCA\Files_FullTextSearch\Service\TikaOcrService;
 use OCA\Files_FullTextSearch\Tests\GroupFoldersTestCase;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
@@ -57,6 +58,7 @@ class FilesServiceGroupFoldersTest extends GroupFoldersTestCase {
 			$this->createMock(ExternalFilesService::class),
 			$this->createGroupFoldersService(),
 			$this->createMock(ExtensionService::class),
+			$this->createMock(TikaOcrService::class),
 			$this->createMock(IFullTextSearchManager::class),
 			$this->createMock(LoggerInterface::class),
 		);

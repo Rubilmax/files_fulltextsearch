@@ -55,19 +55,19 @@ This file is generated from multiple sources. Included packages:
 	- version: 4.1.0
 	- license: MIT
 - @vue/reactivity
-	- version: 3.5.45
+	- version: 3.5.46
 	- license: MIT
 - @vue/runtime-core
-	- version: 3.5.45
+	- version: 3.5.46
 	- license: MIT
 - @vue/runtime-dom
-	- version: 3.5.45
+	- version: 3.5.46
 	- license: MIT
 - @vue/shared
-	- version: 3.5.45
+	- version: 3.5.46
 	- license: MIT
 - axios
-	- version: 1.21.1
+	- version: 1.20.0
 	- license: MIT
 - dompurify
 	- version: 3.4.17
@@ -76,17 +76,17 @@ This file is generated from multiple sources. Included packages:
 	- version: 1.0.3
 	- license: MIT
 - files_fulltextsearch
-	- version: 35.0.1
+	- version: 35.0.2
 	- license: AGPL-3.0-or-later
 - semver
-	- version: 7.8.6
+	- version: 7.8.5
 	- license: ISC
 - vite
-	- version: 7.3.8
+	- version: 7.3.7
 	- license: MIT
 - vite-plugin-node-polyfills
 	- version: 0.28.0
 	- license: MIT
 - vue-router
-	- version: 5.5.0
+	- version: 5.4.0
 	- license: MIT

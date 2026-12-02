@@ -36,6 +36,8 @@ class ConfigService {
 			ConfigLexicon::FILES_SIZE => $this->appConfig->getAppValueInt(ConfigLexicon::FILES_SIZE),
 			ConfigLexicon::FILES_OFFICE => $this->appConfig->getAppValueBool(ConfigLexicon::FILES_OFFICE),
 			ConfigLexicon::FILES_PDF => $this->appConfig->getAppValueBool(ConfigLexicon::FILES_PDF),
+			ConfigLexicon::TIKA_OCR_ENABLED => $this->appConfig->getAppValueBool(ConfigLexicon::TIKA_OCR_ENABLED),
+			ConfigLexicon::TIKA_OCR_PDF => $this->appConfig->getAppValueBool(ConfigLexicon::TIKA_OCR_PDF),
 			ConfigLexicon::FILES_ZIP => $this->appConfig->getAppValueBool(ConfigLexicon::FILES_ZIP),
 			ConfigLexicon::FILES_CHUNK_SIZE => $this->appConfig->getAppValueInt(ConfigLexicon::FILES_CHUNK_SIZE),
 			ConfigLexicon::FILES_OPEN_RESULT_DIRECTLY => $this->appConfig->getAppValueBool(ConfigLexicon::FILES_OPEN_RESULT_DIRECTLY),
@@ -55,6 +57,8 @@ class ConfigService {
 				case ConfigLexicon::FILES_GROUP_FOLDERS:
 				case ConfigLexicon::FILES_OFFICE:
 				case ConfigLexicon::FILES_PDF:
+				case ConfigLexicon::TIKA_OCR_ENABLED:
+				case ConfigLexicon::TIKA_OCR_PDF:
 				case ConfigLexicon::FILES_ZIP:
 				case ConfigLexicon::FILES_OPEN_RESULT_DIRECTLY:
 					$this->appConfig->setAppValueBool($k, (bool)$save[$k]);
@@ -105,6 +109,8 @@ class ConfigService {
 				ConfigLexicon::FILES_GROUP_FOLDERS,
 				ConfigLexicon::FILES_OFFICE,
 				ConfigLexicon::FILES_PDF,
+				ConfigLexicon::TIKA_OCR_ENABLED,
+				ConfigLexicon::TIKA_OCR_PDF,
 				ConfigLexicon::FILES_ZIP,
 				ConfigLexicon::FILES_OPEN_RESULT_DIRECTLY,
 			] as $k
