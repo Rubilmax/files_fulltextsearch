@@ -21,6 +21,7 @@ use OCP\FullTextSearch\Model\ISearchResult;
 use OCP\IConfig;
 use OCP\IURLGenerator;
 use Psr\Log\LoggerInterface;
+use Throwable;
 
 class SearchService {
 	public function __construct(
@@ -118,7 +119,7 @@ class SearchService {
 				);
 
 				$filesDocuments[] = $filesDocument;
-			} catch (Exception $e) {
+			} catch (Throwable $e) {
 				$this->logger->warning('Exception while improving searchresult', ['exception' => $e]);
 			}
 		}

@@ -10,6 +10,15 @@ declare(strict_types=1);
 use OCP\App\IAppManager;
 use OCP\Server;
 
+$serverRoot = getenv('NEXTCLOUD_SERVER_ROOT');
+if ($serverRoot) {
+	$loader = require dirname(__DIR__) . '/vendor/autoload.php';
+	$loader->setClassMapAuthoritative(false);
+	$loader->addPsr4('OCP\\', $serverRoot . '/lib/public');
+	$loader->addPsr4('OC\\', $serverRoot . '/lib/private');
+	return;
+}
+
 if (!defined('PHPUNIT_RUN')) {
 	define('PHPUNIT_RUN', 1);
 }

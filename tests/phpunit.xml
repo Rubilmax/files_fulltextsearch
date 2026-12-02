@@ -10,10 +10,16 @@
 		 timeoutForLargeTests="900"
 		 xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
 		 cacheDirectory=".phpunit.cache">
-	<testsuite name="Files Full Text Search Tests">
-		<directory suffix="Test.php">.</directory>
-		<exclude>./stubs/</exclude>
-	</testsuite>
+	<testsuites>
+		<testsuite name="Unit">
+			<file>Service/FilesServiceTest.php</file>
+			<file>Service/SearchServiceTest.php</file>
+		</testsuite>
+		<testsuite name="Group Folders">
+			<file>Service/FilesServiceGroupFoldersTest.php</file>
+			<file>Service/GroupFoldersServiceTest.php</file>
+		</testsuite>
+	</testsuites>
 	<source>
 		<include>
 			<directory suffix=".php">../lib</directory>
