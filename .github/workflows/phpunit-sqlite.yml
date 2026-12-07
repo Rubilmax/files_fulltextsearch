@@ -8,7 +8,11 @@
 
 name: PHPUnit SQLite
 
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,6 +34,11 @@ jobs:
       server-max: ${{ steps.versions.outputs.branches-max-list }}
 
     steps:
+      - name: Checkout app
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: changes
         continue-on-error: true
@@ -46,12 +55,6 @@ jobs:
               - '.php-cs-fixer.dist.php'
               - 'composer.json'
               - 'composer.lock'
-
-      - name: Checkout app
-        if: steps.changes.outputs.src != 'false'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - name: Get version matrix
         if: steps.changes.outputs.src != 'false'
