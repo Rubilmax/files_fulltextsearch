@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   dispatch:
+    if: github.repository_owner == 'nextcloud'
     runs-on: ubuntu-latest
 
     strategy:
