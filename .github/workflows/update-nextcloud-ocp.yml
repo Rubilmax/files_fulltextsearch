@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   update-nextcloud-ocp:
+    if: github.repository_owner == 'nextcloud'
     runs-on: ubuntu-latest
 
     strategy:
