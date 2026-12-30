@@ -21,8 +21,8 @@ use OCP\Comments\ICommentsManager;
 use OCP\Files\Cache\ICacheEntry;
 use OCP\Files\Cache\IFileAccess;
 use OCP\Files\Config\IUserMountCache;
+use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
-use OCP\Files\IUserFolder;
 use OCP\Files\Mount\IMountPoint;
 use OCP\Files\Storage\IStorage;
 use OCP\Files\StorageNotAvailableException;
@@ -57,7 +57,7 @@ class FilesServiceUnavailableStorageTest extends TestCase {
 
 	#[DataProvider('dataQueuedFileNotFound')]
 	public function testQueuedFileNotFound(?int $fileStorage, string $externalState, bool $kept): void {
-		$userFolder = $this->createMock(IUserFolder::class);
+		$userFolder = $this->createMock(Folder::class);
 		$userFolder->method('getById')->with(42)->willReturn([]);
 
 		$rootFolder = $this->createMock(IRootFolder::class);
